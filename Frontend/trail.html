@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payback | Your Money. Back Soon.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #F7F8F4;
+            overflow: hidden;
+        }
+
+        /* INTRO */
+
+        #intro {
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: radial-gradient(circle at center, #15594A, #052C25 75%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+
+        #intro.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        #scene {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .intro-brand {
+            position: absolute;
+            bottom: 12%;
+            color: #F0C66B;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .intro-brand h1 {
+            font-size: clamp(30px, 5vw, 54px);
+            font-weight: 900;
+            letter-spacing: 9px;
+        }
+
+        .intro-brand p {
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-top: 12px;
+            color: #E8D8AD;
+        }
+
+        /* HOMEPAGE */
+
+        #homepage {
+            min-height: 100vh;
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #homepage.visible {
+            opacity: 1;
+        }
+
+        header {
+            background: #073B32;
+            padding: 12px 7%;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .head-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .head-line img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+        }
+
+        .head-line h1 {
+            color: white;
+            font-size: 25px;
+        }
+
+        .quick-links ul {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .quick-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 50px 9%;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .hero-content h1 {
+            color: #073B32;
+            font-size: clamp(40px, 5vw, 65px);
+            line-height: 1.12;
+        }
+
+        .hero-content p {
+            color: #654321;
+            font-size: 17px;
+            margin-top: 22px;
+            line-height: 1.7;
+        }
+
+        .hero-content button {
+            margin-top: 30px;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            background: #073B32;
+            color: white;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .hero img {
+            width: min(42%, 420px);
+            height: auto;
+            object-fit: contain;
+        }
+
+        @media(max-width: 700px) {
+            .quick-links ul {
+                gap: 12px;
+            }
+
+            .quick-links a {
+                font-size: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero img {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- INTRO ANIMATION -->
+
+    <div id="intro">
+        <canvas id="scene"></canvas>
+
+        <div class="intro-brand">
+            <h1>PAYBACK</h1>
+            <p>YOUR MONEY. BACK SOON.</p>
+        </div>
+    </div>
+
+
+    <!-- HOMEPAGE -->
+
+    <div id="homepage">
+
+        <header>
+            <nav>
+
+                <div class="head-line">
+                    <img src="../Assets/Logo.png" alt="Payback Logo">
+                    <h1>Payback</h1>
+                </div>
+
+                <div class="quick-links">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#login">Login</a></li>
+                        <li><a href="#signup">Signup</a></li>
+                        <li><a href="#services">Services</a></li>
+                    </ul>
+                </div>
+
+            </nav>
+        </header>
+
+        <section class="hero">
+
+            <div class="hero-content">
+                <h1>Your Money.<br>Back Soon.</h1>
+
+                <p>
+                    Refunds shouldn't take forever.
+                    We're here to make refund tracking
+                    simpler, clearer and easier.
+                </p>
+
+                <button>Get Started</button>
+            </div>
+
+            <img src="../Assets/hero.png" alt="Payback Hero Image">
+
+        </section>
+
+    </div>
+
+
+    <!-- THREE.JS + PHYSICS -->
+
+<script type="module">
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+const intro = document.getElementById("intro");
+const homepage = document.getElementById("homepage");
+const canvas = document.getElementById("scene");
+
+
+// SCENE
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x000000);
+
+const camera = new THREE.PerspectiveCamera(
+    40,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    100
+);
+
+camera.position.set(0, 2.5, 12);
+camera.lookAt(0, 1, 0);
+
+
+const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    antialias: true
+});
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+renderer.setPixelRatio(
+    Math.min(window.devicePixelRatio, 2)
+);
+
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.5;
+
+
+// LIGHTING
+
+scene.add(
+    new THREE.AmbientLight(0xffffff, 1.5)
+);
+
+const keyLight = new THREE.DirectionalLight(
+    0xffd27a,
+    5
+);
+
+keyLight.position.set(-4, 7, 6);
+scene.add(keyLight);
+
+const goldLight = new THREE.PointLight(
+    0xffa500,
+    120,
+    20
+);
+
+goldLight.position.set(4, 3, 4);
+scene.add(goldLight);
+
+const backLight = new THREE.PointLight(
+    0xffdf9e,
+    80,
+    15
+);
+
+backLight.position.set(-3, 2, -4);
+scene.add(backLight);
+
+
+// FLOOR
+
+const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(200, 200),
+    new THREE.MeshStandardMaterial({
+        color: 0x080808,
+        roughness: 0.85
+    })
+);
+
+floor.rotation.x = -Math.PI / 2;
+floor.position.y = 0;
+floor.receiveShadow = true;
+
+scene.add(floor);
+
+
+// COIN
+
+const coin = new THREE.Group();
+scene.add(coin);
+
+const radius = 1.25;
+const thickness = 0.18;
+
+
+// GOLD MATERIAL
+
+const gold = new THREE.MeshStandardMaterial({
+    color: 0xD99A35,
+    metalness: 0.9,
+    roughness: 0.22
+});
+
+const darkGold = new THREE.MeshStandardMaterial({
+    color: 0x98602C,
+    metalness: 0.95,
+    roughness: 0.3
+});
+
+
+// COIN BODY
+
+const body = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+        radius,
+        radius,
+        thickness,
+        128
+    ),
+    gold
+);
+
+body.castShadow = true;
+body.receiveShadow = true;
+
+coin.add(body);
+
+
+// EDGE DETAIL
+
+const edge = new THREE.Mesh(
+    new THREE.TorusGeometry(
+        radius - 0.015,
+        0.055,
+        16,
+        128
+    ),
+    darkGold
+);
+
+edge.rotation.x = Math.PI / 2;
+edge.position.y = thickness / 2;
+
+coin.add(edge);
+
+
+// FACE DESIGN
+
+function addFace(side) {
+
+    const face = new THREE.Group();
+
+    face.position.y = side * (thickness / 2 + 0.008);
+
+    if (side < 0) {
+        face.rotation.y = Math.PI;
+    }
+
+
+    const outerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.92, 0.035, 12, 100),
+        darkGold
+    );
+
+    outerRing.rotation.x = Math.PI / 2;
+    face.add(outerRing);
+
+
+    const innerRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.78, 0.018, 12, 100),
+        gold
+    );
+
+    innerRing.rotation.x = Math.PI / 2;
+    face.add(innerRing);
+
+
+    // RUPEE SYMBOL
+
+    const symbolCanvas = document.createElement("canvas");
+
+    symbolCanvas.width = 512;
+    symbolCanvas.height = 512;
+
+    const ctx = symbolCanvas.getContext("2d");
+
+    ctx.clearRect(0, 0, 512, 512);
+
+    ctx.fillStyle = "#073B32";
+    ctx.font = "bold 260px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.fillText("₹", 256, 256);
+
+
+    const texture = new THREE.CanvasTexture(symbolCanvas);
+
+    const symbol = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.3, 1.3),
+        new THREE.MeshBasicMaterial({
+            map: texture,
+            transparent: true,
+            side: THREE.DoubleSide
+        })
+    );
+
+    symbol.rotation.x = Math.PI / 2;
+    symbol.position.y = 0.012;
+
+    face.add(symbol);
+
+    coin.add(face);
+}
+
+addFace(1);
+addFace(-1);
+
+
+// INITIAL POSITION
+
+coin.position.set(0, 1.25, 0);
+
+// Turn the coin upright so its face points towards camera.
+
+coin.rotation.x = Math.PI / 2;
+
+
+// SHADOW
+
+const shadow = new THREE.Mesh(
+    new THREE.CircleGeometry(1.8, 64),
+    new THREE.MeshBasicMaterial({
+        color: 0x000000,
+        transparent: true,
+        opacity: 0.65
+    })
+);
+
+shadow.rotation.x = -Math.PI / 2;
+shadow.position.y = 0.015;
+
+scene.add(shadow);
+
+
+// ANIMATION
+
+const clock = new THREE.Clock();
+
+let elapsed = 0;
+let animationFinished = false;
+
+
+function animate() {
+
+    requestAnimationFrame(animate);
+
+    const delta = Math.min(clock.getDelta(), 0.033);
+
+    elapsed += delta;
+
+
+    // PHASE 1: TOSS AND FLIP
+
+    if (elapsed < 2.2) {
+
+        const t = elapsed / 2.2;
+
+        // Coin rises and falls in a smooth arc.
+
+        coin.position.y =
+            1.25 + Math.sin(t * Math.PI) * 4.2;
+
+        // Visible flipping motion.
+
+        coin.rotation.x =
+            Math.PI / 2 + t * Math.PI * 8;
+
+        // Slight sideways movement.
+
+        coin.position.x = t * 0.8;
+
+        // Shadow becomes smaller and lighter as coin rises.
+
+        const shadowScale = 1 - Math.sin(t * Math.PI) * 0.55;
+
+        shadow.scale.set(
+            shadowScale,
+            shadowScale,
+            1
+        );
+
+        shadow.material.opacity =
+            0.65 - Math.sin(t * Math.PI) * 0.4;
+
+    }
+
+
+    // PHASE 2: LANDING
+
+    else if (elapsed < 2.8) {
+
+        const t = (elapsed - 2.2) / 0.6;
+
+        coin.position.x = 0.8 + t * 0.2;
+
+        coin.position.y =
+            1.25 + Math.sin(t * Math.PI) * 0.12;
+
+        // Return to upright position.
+
+        coin.rotation.x = Math.PI / 2;
+
+        // Small landing wobble.
+
+        coin.rotation.y = Math.sin(t * Math.PI * 4) * 0.12;
+
+        shadow.scale.set(1, 1, 1);
+        shadow.material.opacity = 0.65;
+
+    }
+
+
+    // PHASE 3: ROLLING
+
+    else if (elapsed < 5.5) {
+
+        const t = elapsed - 2.8;
+
+        const duration = 2.7;
+
+        const progress = t / duration;
+
+        // Move coin across the screen.
+
+        coin.position.x = 1 + progress * 6;
+
+        coin.position.y = 1.25;
+
+        // Rolling rotation is coupled to distance.
+
+        // Coin radius determines how much it rotates.
+
+        const distance = progress * 6;
+
+        coin.rotation.x = Math.PI / 2;
+
+        coin.rotation.y = 0;
+
+        coin.rotation.z = -distance / radius;
+
+        // Shadow follows the coin.
+
+        shadow.position.x = coin.position.x;
+
+    }
+
+
+    // PHASE 4: END
+
+    else if (!animationFinished) {
+
+        animationFinished = true;
+
+        intro.classList.add("fade-out");
+
+        homepage.classList.add("visible");
+
+        document.body.style.overflow = "auto";
+
+    }
+
+
+    renderer.render(scene, camera);
+
+}
+
+
+// START ANIMATION
+
+animate();
+
+
+// RESPONSIVE
+
+window.addEventListener("resize", () => {
+
+    camera.aspect = window.innerWidth / window.innerHeight;
+
+    camera.updateProjectionMatrix();
+
+    renderer.setSize(
+        window.innerWidth,
+        window.innerHeight
+    );
+
+    renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio, 2)
+    );
+
+});
+
+</script>
+
+</body>
+</html>

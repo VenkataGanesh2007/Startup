@@ -5,6 +5,8 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="payback.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        
     </head>
     <body>
         <header>
@@ -18,8 +20,8 @@
                     <ul>
                         <li><a href="#about">About</a></li>
                         <li><a href="#login">Login</a></li>
-                        <li><a href="signup">Signup</a></li>
-                        <li><a href="signup">Services</a></li>
+                        <li><a href="#signup">Signup</a></li>
+                        <li><a href="#services">Services</a></li>
                     </ul>
                 </div>
             </nav>
@@ -31,27 +33,69 @@
             </div>
             <img src="../Assets/hero.png" alt="hero-image" height="400px" width="400px">
         </section>
-        <main>
-            <h1 style="text-align: center;">Get Refund</h1>
+        <main id="services">
+            <h1 style="text-align: center;font-size: 14pt;margin-bottom: 10px;">How Payback Works?</h1>
+            <h1 class="tag-line">We bridge the gap between booking <br>platforms and your bank account.</h1>
+            <p class="tag-line2">How Payback automates the tedious delay from cancellation to refund in 3 seamless steps.</p>
             <div class="main-section">
-                <div>
-                    <h1>Refund Id</h1>
-                    <p>Get your refund reference from the booking platform</p>
+                <div class="step">
+                    <div class="circle active">01</div>
+                    <h3>Ticket Booking Cancellation</h3>
                 </div>
-                <div>
-                    <h1>Fill Form</h1>
-                    <p>Use the reference Id from booking platform and then select the booking platform</p>
+                <div class="step">
+                    <div class="circle active">02</div>
+                    <h3>Instant Claim Sync</h1>
+                    <p style="color: gray; font-size: 10pt;">Connect your booking or forward cancellation receipts. We verify eligibility in under 60 seconds</p>
                 </div>
-                <div>
-                    <h1>Request Refund</h1>
-                    <p>Then save your refund application. Then login to your Payback account</p>
+                    
+                <div class="step">
+                    <div class="circle active">03</div>
+                     <h3>Automated Escalation</h1>
+                    <p style="color: gray; font-size: 10pt;">Payback bypasses customer service bots,fillinf claims and chasing booking merchants directly.</p>
                 </div>
-                <div>
-                    <h1>Instant Refund</h1>
-                    <p>Check your requests and request the current refund</p>
+                <div class="step">
+                    <div class="circle active">04</div>
+                     <h3>Fast-Track Payout</h1>
+                    <p style="color: gray; font-size: 10pt;">Track status in real-time as funds are processed and sent straight to your bank account</p>
+                </div>
+                <div class="step">
+                    <div class="circle active">05</div>
+                    <h3>Refund Settled</h3>
                 </div>
             </div>
-            
+            <div id="about">
+                <h1>About Us</h1>
+                <div class="text">
+                    <div>
+                        <h1 style="color: black;">Empower Your Bussiness's Financial Future Effortlessly</h1>
+                        
+                    </div>
+                    
+                    <div>
+                        <p style="color: gray;font-size: 12pt;">Take control of your refunds with a simpler, smarter way to manage them. Payback brings your refund requests together in one place, helping you organize applications, track their progress, and stay informed throughout the process. Less confusion, better visibility, and more control over your money.</p>
+                    </div>
+                </div>
+                <button>Get Started</button>
+                <div class="next">
+                    <div>
+                        <img src="../Assets/Gemini_Generated_Image.png" width="800px" style="border: none;border-radius: 10px;">
+                    </div>
+                    <div class="right-sec">
+                        <div style="background-color: skyblue ;">
+                            <h3>Our Mission</h3>
+                            <p style="color: gray;">To simplify refund management by making refund requests easier to organize, monitor, and manage.</p>
+                        </div>
+                        <div style="background-color: #073B32;">
+                            <h3>Our Vision</h3>
+                            <p style="color: gray;">To create a future where managing refunds is seamless, transparent, and stress-free for everyone.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </main>
     </body>
+    <footer>
+        <p style="text-align: center;font-size: 10pt;">@Payback 2026 . all rights reserved.</p>
+        <p style="text-align: center;">Designed by @Venkata Ganesh Dulla</p>
+    </footer>
 </html>
